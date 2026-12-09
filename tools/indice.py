@@ -28,7 +28,11 @@ INDICE = Path(
 def cargar():
     if not INDICE.exists():
         sys.exit(f"No encuentro el indice interno: {INDICE}")
-    return json.loads(INDICE.read_text(encoding="utf-8"))["racks"]
+    return json.loads(INDICE.read_text(encoding="utf-8"))
+
+
+def racks():
+    return cargar()["racks"]
 
 
 def norm(s):
@@ -37,8 +41,13 @@ def norm(s):
 
 
 def ver():
-    for r in cargar():
-        print(f"{r['id']:<8} {r.get('sitio') or '-':<28} {r.get('ciudad') or '-':<12} {r.get('estado') or ''}")
+    meta = cargar()
+    datos = meta["racks"]
+    print(f"{len(datos)} racks · repo: {meta.get('repo', '-')} · web: {meta.get('web', '-')}")
+    for r in datos:
+        sitio = r.get("sitio") or "-"
+        cliente = r.get("cliente") or "-"
+        print(f"{r['id']:<8} {cliente:<22} {sitio:<26} {r.get('ciudad') or '-':<12} {r.get('estado') or ''}")
         if r.get("notas"):
             print(f"{'':<8} {r['notas']}")
 
@@ -46,24 +55,24 @@ def ver():
 def buscar(texto):
     q = norm(texto)
     hits = []
-    for r in cargar():
+    for r in racks():
         campos = [r["id"], r.get("sitio"), r.get("cliente"), r.get("ciudad"), *(r.get("alias_privados") or [])]
         if any(q in norm(c) or norm(c) in q for c in campos if c):
             hits.append(r)
     if not hits:
         sys.exit(f"Sin coincidencias para «{texto}»")
     for r in hits:
-        print(f"{r['id']:<8} {r.get('sitio') or '-':<28} {r.get('url')}")
+        print(f"{r['id']:<8} {r.get('cliente') or '-':<22} {r.get('sitio') or '-':<26} {r.get('url')}")
         if r.get("notas"):
             print(f"{'':<8} {r['notas']}")
 
 
 def check():
     """Falla si un nombre privado (cliente/alias) aparece en las fichas publicadas."""
-    racks = cargar()
+    datos = racks()
     fichas = sorted((RAIZ / "racks").glob("rack-*.md"))
     problemas = []
-    for r in racks:
+    for r in datos:
         privados = [x for x in [r.get("cliente"), *(r.get("alias_privados") or [])] if x]
         for nombre in privados:
             patron = re.compile(re.escape(nombre), re.IGNORECASE)
