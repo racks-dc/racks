@@ -138,7 +138,7 @@
   <span class="dot g"></span><span class="dot y"></span><span class="dot"></span>
   <span class="path">racks/<b>{{ page.slug | default: "ficha" }}</b></span>
 </div>
-{% if page.ubicacion %}<a class="back" href="{{ '/' | relative_url }}">indice de racks</a>{% endif %}
+{% if page.ubicacion %}<a class="back" href="{{ 'index.html' | relative_url }}">indice de racks</a>{% endif %}
 <h1>{{ page.title }}</h1>
 {% if page.ubicacion or page.actualizado %}<p class="meta">{% if page.ubicacion %}{{ page.ubicacion }}{% endif %}{% if page.actualizado %} &middot; actualizado {{ page.actualizado }}{% endif %}</p>{% endif %}
 {{ content }}

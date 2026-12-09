@@ -114,8 +114,11 @@ def build() -> int:
         slug = src.stem[5:] if src.stem.startswith("rack-") else src.stem
         page = {"layout": "rack", "slug": slug, **fm}
         dest = OUT / src.relative_to(ROOT).with_suffix(".html")
+        # rutas relativas: funciona igual en /  que en /racks/ (project site)
+        depth = len(dest.relative_to(OUT).parts) - 1
+        page["base"] = "../" * depth
         dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_text(render(layout, page, html_body), encoding="utf-8")
+        dest.write_text(render(layout, page, html_body, base=page["base"]), encoding="utf-8")
         print(f"  {src.relative_to(ROOT)} -> {dest.relative_to(ROOT)}")
         n += 1
 
