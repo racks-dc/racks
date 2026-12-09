@@ -119,6 +119,11 @@ def build() -> int:
         page["base"] = "../" * depth
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(render(layout, page, html_body, base=page["base"]), encoding="utf-8")
+        # URL corta: /a3/ ademas de /racks/rack-a3.html (la que usa el QR)
+        if src.parent.name == "racks":
+            alias = OUT / str(page["slug"]) / "index.html"
+            alias.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(dest, alias)
         print(f"  {src.relative_to(ROOT)} -> {dest.relative_to(ROOT)}")
         n += 1
 
