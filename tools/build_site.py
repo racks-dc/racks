@@ -108,7 +108,11 @@ def build() -> int:
             continue
         html_body = markdown.markdown(body, extensions=["tables", "fenced_code", "attr_list"])
         html_body = LINK_MD.sub(lambda m: f"]({m.group(1)}.html{m.group(2) or ''})", html_body)
-        page = {"layout": "rack", **fm}
+        # envuelve cada tabla para que pueda desplazarse en movil
+        html_body = html_body.replace("<table>", '<div class="table-wrap"><table>')
+        html_body = html_body.replace("</table>", "</table></div>")
+        slug = src.stem[5:] if src.stem.startswith("rack-") else src.stem
+        page = {"layout": "rack", "slug": slug, **fm}
         dest = OUT / src.relative_to(ROOT).with_suffix(".html")
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(render(layout, page, html_body), encoding="utf-8")

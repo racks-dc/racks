@@ -3,6 +3,18 @@
 Repositorio con las fichas tecnicas de puertos de cada rack. GitHub Pages publica
 cada `.md` como pagina HTML; un QR pegado en el rack abre esa pagina en el movil.
 
+## Estilo
+
+Fondo casi negro (`#0d0f12`), tipografia JetBrains Mono, acentos cian/violeta y
+barra superior tipo terminal. La fuente va en `assets/fonts/` (un solo woff2
+variable, 31 KB): no depende de Google Fonts, funciona en redes sin salida.
+
+Al imprimir (Ctrl+P o "guardar PDF") el CSS invierte a papel: fondo blanco, texto
+negro y tablas con rejilla. No gastes toner con el tema oscuro.
+
+El color vive en el **HTML generado**, no en el Markdown: el `.md` crudo se sigue
+leyendo igual en GitHub o en un editor.
+
 ## Dos variantes
 
 | | A - GitHub Pages (gratis) | B - Cloudflare Pages + Access (gratis) |
@@ -30,12 +42,14 @@ make deploy-cf  # publica en Cloudflare Pages
 
 ```
 _config.yml            ajustes de Pages (kramdown + layout por defecto)
-_layouts/rack.html     plantilla movil (tablas con scroll, modo oscuro, print)
+_layouts/rack.html     plantilla oscura estilo terminal (JetBrains Mono, print en blanco)
+assets/fonts/          JetBrains Mono alojada en el repo (funciona sin CDN)
 index.md               indice de racks
 racks/rack-a3.md       una ficha por rack
 racks/_template.md     copiar para un rack nuevo
+tools/build_site.py    genera _site/ (HTML) sin Ruby
 tools/genqr.py         genera el QR (SVG + PDF) a medida para Brady
-qr/                    QR generados
+qr/                    QR y capturas generados
 ```
 
 ## Puesta en marcha (una vez)
