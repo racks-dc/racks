@@ -13,6 +13,7 @@ actualizado: "2026-12-09"
 | Alimentacion | 1 x PDU 16A (SAI) |
 | Uplink | Router Movistar |
 | Gestion | pendiente de anotar |
+| Numeracion | **patch panel = switch**: el puerto N del panel va al puerto N del switch |
 
 ## Equipos
 
@@ -22,13 +23,16 @@ actualizado: "2026-12-09"
 | 25 | SAI | Phask 1 kVA | - | alimenta la PDU |
 | 24 | PDU | 8 enchufes | - | enchufe 1: switch 24P · enchufe 8: ventiladores |
 
-## Puertos - patch panel (24 p, U pendiente)
+## Puertos - patch panel y switch (numeracion 1:1)
+
+Misma numeracion en los dos extremos: el puerto **N** del patch panel es el puerto **N**
+del switch 24P (`Gi1/0/N`). La etiqueta del latiguillo lleva el mismo numero arriba y abajo.
 
 | Puerto | Etiqueta | VLAN | Uso |
 |---|---|---|---|
 | 1 | OFICINA-1 | - | datos oficina 1 |
 | 2 | OFICINA-2 | - | datos oficina 2 |
-| 3 | OFICINA-3 | - | datos oficina 3 |
+| 3 | OFICINA-3 | - | datos oficina 3 — **ver aviso NVR** |
 | 4 | OFICINA-4 | - | datos oficina 4 |
 | 5 | OFICINA-5 | - | datos oficina 5 |
 | 6 | OFICINA-6 | - | datos oficina 6 |
@@ -47,14 +51,12 @@ actualizado: "2026-12-09"
 | 19 | TEL-SALA-P1 | - | telefono IP sala P1 |
 | 20-24 | LIBRE | - | reserva |
 
-## Puertos - switch
-
-| Puerto | Etiqueta | VLAN | Uso |
-|---|---|---|---|
-| Gi1/0/3 | NVR-01 | 30 | grabador de video |
-
 ## Notas de mantenimiento
 
+- Regla de numeracion: **patch panel N = switch N** (`Gi1/0/N`); si se reparcha un puerto,
+  las dos puntas del latiguillo se etiquetan con el mismo numero.
+- **Aviso NVR**: en la toma de datos inicial el grabador figuraba en `Gi1/0/3` (VLAN 30) y ese
+  puerto esta asignado a OFICINA-3. Confirmar en campo si el NVR se ha movido de puerto.
 - Ficha **incompleta**: falta el inventario de equipos hasta U24, la IP de gestion
   (switch/SAI/NVR), la VLAN de cada puerto y la numeracion U del patch panel.
 - Patch panel de 24 puertos: 1-6 datos oficinas · 7 sala P1 · 8-9 reservados a dos AP WiFi
