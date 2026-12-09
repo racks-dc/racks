@@ -32,7 +32,7 @@ del switch 24P (`Gi1/0/N`). La etiqueta del latiguillo lleva el mismo numero arr
 |---|---|---|---|
 | 1 | OFICINA-1 | - | datos oficina 1 |
 | 2 | OFICINA-2 | - | datos oficina 2 |
-| 3 | OFICINA-3 | - | datos oficina 3 — **ver aviso NVR** |
+| 3 | OFICINA-3 | - | datos oficina 3 |
 | 4 | OFICINA-4 | - | datos oficina 4 |
 | 5 | OFICINA-5 | - | datos oficina 5 |
 | 6 | OFICINA-6 | - | datos oficina 6 |
@@ -55,10 +55,9 @@ del switch 24P (`Gi1/0/N`). La etiqueta del latiguillo lleva el mismo numero arr
 
 - Regla de numeracion: **patch panel N = switch N** (`Gi1/0/N`); si se reparcha un puerto,
   las dos puntas del latiguillo se etiquetan con el mismo numero.
-- **Aviso NVR**: en la toma de datos inicial el grabador figuraba en `Gi1/0/3` (VLAN 30) y ese
-  puerto esta asignado a OFICINA-3. Confirmar en campo si el NVR se ha movido de puerto.
+- **No hay grabador (NVR) en este rack.**
 - Ficha **incompleta**: falta el inventario de equipos hasta U24, la IP de gestion
-  (switch/SAI/NVR), la VLAN de cada puerto y la numeracion U del patch panel.
+  (switch/SAI), la VLAN de cada puerto y la numeracion U del patch panel.
 - Patch panel de 24 puertos: 1-6 datos oficinas · 7 sala P1 · 8-9 reservados a dos AP WiFi
   (sin instalar) · 10 reloj de fichar · 11 control de accesos 2N · 12 libre ·
   13-18 telefonos IP oficinas 1-6 · 19 telefono IP sala P1 · 20-24 libres.
