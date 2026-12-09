@@ -4,10 +4,16 @@ PY ?= $(shell test -x .venv/bin/python && echo .venv/bin/python || echo python3)
 -include racks.env
 BASE ?= https://usuario.github.io/racks
 
-.PHONY: venv build serve qr allqr deploy-cf clean
+.PHONY: venv build serve qr allqr deploy-cf clean indice check
 
 venv:             ## crea .venv con segno + markdown
 	python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+
+indice:           ## indice interno id -> cliente (no publicado)
+	$(PY) tools/indice.py ver
+
+check:            ## comprueba que ninguna ficha publicada lleva nombre de cliente
+	$(PY) tools/indice.py check
 
 build:            ## genera _site/ (HTML estatico)
 	$(PY) tools/build_site.py
