@@ -102,7 +102,7 @@ cd /home/debian/racks-qr
 make venv
 cp racks/_template.md racks/rack-b1.md     # cambiar XX por el nombre real
 nano racks/rack-b1.md                      # equipos, U, puertos, VLAN
-nano index.md                              # anadir la fila en la tabla
+                                           # el indice se genera solo, no hay que tocarlo
 make build && make serve                   # comprobar en http://localhost:8000
 git add -A && git commit -m "rack B1" && git push
 ```

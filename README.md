@@ -43,8 +43,8 @@ make deploy-cf  # publica en Cloudflare Pages
 ```
 _config.yml            ajustes de Pages (kramdown + layout por defecto)
 _layouts/rack.html     plantilla oscura estilo terminal (JetBrains Mono, print en blanco)
+                       (el indice / se genera solo desde los front matter)
 assets/fonts/          JetBrains Mono alojada en el repo (funciona sin CDN)
-index.md               indice de racks
 racks/rack-a3.md       una ficha por rack
 racks/_template.md     copiar para un rack nuevo
 tools/build_site.py    genera _site/ (HTML) sin Ruby

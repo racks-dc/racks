@@ -99,8 +99,9 @@ def build() -> int:
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
 
-    pages = sorted([ROOT / "index.md", *sorted((ROOT / "racks").glob("*.md"))])
+    pages = sorted((ROOT / "racks").glob("*.md"))
     pages = [p for p in pages if not p.name.startswith("_")]
+    indice: list[dict] = []
     n = 0
     for src in pages:
         fm, body = parse_front_matter(src.read_text(encoding="utf-8"))
@@ -124,8 +125,26 @@ def build() -> int:
             alias = OUT / str(page["slug"]) / "index.html"
             alias.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(dest, alias)
+        indice.append({"slug": slug, "title": fm.get("title", slug),
+                       "ubicacion": fm.get("ubicacion", ""),
+                       "actualizado": fm.get("actualizado", "")})
         print(f"  {src.relative_to(ROOT)} -> {dest.relative_to(ROOT)}")
         n += 1
+
+    # indice generado solo, a partir de los front matter (no hay que mantenerlo a mano)
+    filas = ["| Rack | Ubicacion | Actualizado |", "|---|---|---|"]
+    for it in sorted(indice, key=lambda x: x["slug"]):
+        filas.append(f'| [{it["title"]}]({it["slug"]}/) | {it["ubicacion"] or "&mdash;"} '
+                     f'| {it["actualizado"] or "&mdash;"} |')
+    cuerpo = "\n".join(filas) + (
+        "\n\nPara anadir un rack: crear `racks/rack-XX.md` con cabecera "
+        "(`layout`, `title`, `ubicacion`, `actualizado`) y publicar. "
+        "El indice se genera solo.\n")
+    html = markdown.markdown(cuerpo, extensions=["tables"])
+    html = html.replace("<table>", '<div class="table-wrap"><table>').replace("</table>", "</table></div>")
+    portada = {"layout": "rack", "slug": "index", "title": "Fichas de racks", "base": ""}
+    (OUT / "index.html").write_text(render(layout, portada, html), encoding="utf-8")
+    print("  indice generado -> _site/index.html")
 
     for extra in ("robots.txt", "_headers", "CNAME", "assets"):
         s = ROOT / "cloudflare" / extra
