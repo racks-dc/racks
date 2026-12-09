@@ -1,0 +1,14 @@
+title: Racks - Fichas tecnicas
+description: Fichas de puertos de racks de telecomunicaciones
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+defaults:
+  - scope:
+      path: "racks"
+    values:
+      layout: rack
+exclude:
+  - tools/
+  - README.md
