@@ -22,17 +22,43 @@ actualizado: "2026-12-09"
 | 25 | SAI | Phask 1 kVA | - | alimenta la PDU |
 | 24 | PDU | 8 enchufes | - | enchufe 1: switch 24P · enchufe 8: ventiladores |
 
-## Puertos
+## Puertos - patch panel (24 p, U pendiente)
 
 | Puerto | Etiqueta | VLAN | Uso |
 |---|---|---|---|
-| 1 | DESPATX | - | puesto despacho (switch) |
+| 1 | OFICINA-1 | - | datos oficina 1 |
+| 2 | OFICINA-2 | - | datos oficina 2 |
+| 3 | OFICINA-3 | - | datos oficina 3 |
+| 4 | OFICINA-4 | - | datos oficina 4 |
+| 5 | OFICINA-5 | - | datos oficina 5 |
+| 6 | OFICINA-6 | - | datos oficina 6 |
+| 7 | SALA-P1 | - | datos sala P1 |
+| 8 | AP-WIFI-1 | - | AP previsto, **no instalado** |
+| 9 | AP-WIFI-2 | - | AP previsto, **no instalado** |
+| 10 | FICHAR | - | maquina de fichar |
+| 11 | 2N-ACCESO | - | control de accesos 2N |
+| 12 | LIBRE | - | reserva |
+| 13 | TEL-OFICINA-1 | - | telefono IP oficina 1 |
+| 14 | TEL-OFICINA-2 | - | telefono IP oficina 2 |
+| 15 | TEL-OFICINA-3 | - | telefono IP oficina 3 |
+| 16 | TEL-OFICINA-4 | - | telefono IP oficina 4 |
+| 17 | TEL-OFICINA-5 | - | telefono IP oficina 5 |
+| 18 | TEL-OFICINA-6 | - | telefono IP oficina 6 |
+| 19 | TEL-SALA-P1 | - | telefono IP sala P1 |
+| 20-24 | LIBRE | - | reserva |
+
+## Puertos - switch
+
+| Puerto | Etiqueta | VLAN | Uso |
+|---|---|---|---|
 | Gi1/0/3 | NVR-01 | 30 | grabador de video |
-| P01 | DESP-01 | 10 | despacho (patch panel) |
 
 ## Notas de mantenimiento
 
-- Ficha **incompleta**: falta el inventario de equipos a partir de U24, la IP de gestion
-  (switch/SAI/NVR) y el resto de puertos. Se completa en la siguiente visita.
+- Ficha **incompleta**: falta el inventario de equipos hasta U24, la IP de gestion
+  (switch/SAI/NVR), la VLAN de cada puerto y la numeracion U del patch panel.
+- Patch panel de 24 puertos: 1-6 datos oficinas · 7 sala P1 · 8-9 reservados a dos AP WiFi
+  (sin instalar) · 10 reloj de fichar · 11 control de accesos 2N · 12 libre ·
+  13-18 telefonos IP oficinas 1-6 · 19 telefono IP sala P1 · 20-24 libres.
 - Los ventiladores van al enchufe 8 de la PDU y disparan por termostato a +27 ºC.
 - No anotar contrasenas ni claves de acceso en esta ficha.
