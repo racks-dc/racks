@@ -1,5 +1,7 @@
 PY ?= python3
-BASE ?= https://racks.midominio.es
+# datos locales (no versionado): racks.env con BASE=https://usuario.github.io/racks
+-include racks.env
+BASE ?= https://usuario.github.io/racks
 
 .PHONY: build serve qr allqr deploy-cf clean
 
