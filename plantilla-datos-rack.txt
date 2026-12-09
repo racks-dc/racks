@@ -1,0 +1,33 @@
+DATOS DEL RACK  (rellena lo que sepas; lo que no, dejalo en blanco)
+
+IDENTIFICACION
+  Rack (id corto):        a3            <- sera la URL: .../racks/a3/
+  Titulo:                 Rack A3 - Sala de comunicaciones
+  Ubicacion:              Planta 2, sala tecnica, armario lado derecho
+  Fecha:                  2026-12-09
+  Cliente (opcional):     ---           <- NO se publica si no lo pides
+
+RESUMEN
+  Tipo/tamano:            42U 600x800
+  Alimentacion:           2x PDU 16A (A: SAI, B: red)
+  Uplink:                 fibra monomodo desde rack R0
+  Gestion (VLAN/IP):      VLAN 99 - 10.20.99.0/24
+
+EQUIPOS  (una linea por equipo: U | equipo | modelo | IP gestion | notas)
+  42 | switch acceso | Cisco C1000-24T | 10.20.99.11 | core del rack
+  38 | switch PoE    | C1000-24P      | 10.20.99.12 | camaras + AP
+  36 | firewall      | Fortigate 60F  | 10.20.99.1  | salida a internet
+
+PUERTOS  (una linea por puerto: puerto | etiqueta | vlan | uso)
+  Gi1/0/1  | R0-UP    | trunk | uplink al rack R0
+  Gi1/0/3  | NVR-01   | 30    | grabador de video
+  Gi1/0/4  | AP-2F-A  | 20    | access point zona A
+  P01      | DESP-01  | 10    | despacho direccion
+  P02      | DESP-02  | 10    | despacho compras
+
+NOTAS
+  - cualquier cosa util: incidencias, reservas, equipos previstos
+
+REGLAS
+  - NUNCA: contrasenas, claves wifi, codigos de alarma, planos.
+  - Si un dato solo lo debe ver el cliente: dimelo y lo dejo fuera.

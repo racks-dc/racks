@@ -48,6 +48,7 @@ index.md               indice de racks
 racks/rack-a3.md       una ficha por rack
 racks/_template.md     copiar para un rack nuevo
 tools/build_site.py    genera _site/ (HTML) sin Ruby
+plantilla-datos-rack.txt  formulario para recoger los datos en campo
 tools/genqr.py         genera el QR (SVG + PDF) a medida para Brady
 qr/                    QR y capturas generados
 ```
