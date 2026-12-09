@@ -7,7 +7,7 @@ Marca las casillas según avanzas. Tiempo total: ~15 min la primera vez,
 
 ## 0. Antes de empezar
 
-- [ ] Cuenta de GitHub (gratis) — usuario: `____________`
+- [x] Cuenta de GitHub (gratis) — usuario: `racks-dc`
 - [ ] Este repo ya está commiteado en local: `/home/debian/racks-qr`
 - [ ] Clave SSH creada en este equipo: `~/.ssh/github_racks.pub`
 
@@ -95,8 +95,11 @@ pero el QR sigue cabiendo en 20,5 mm. Con dominio propio baja a 18,5 mm.
 
 ## 6. Primera ficha real
 
+La primera vez, crear el entorno de Python (`make venv`, una sola vez).
+
 ```
 cd /home/debian/racks-qr
+make venv
 cp racks/_template.md racks/rack-b1.md     # cambiar XX por el nombre real
 nano racks/rack-b1.md                      # equipos, U, puertos, VLAN
 nano index.md                              # anadir la fila en la tabla

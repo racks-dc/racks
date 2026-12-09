@@ -1,9 +1,13 @@
-PY ?= python3
+# usa el venv del proyecto si existe (si no, python3 del sistema)
+PY ?= $(shell test -x .venv/bin/python && echo .venv/bin/python || echo python3)
 # datos locales (no versionado): racks.env con BASE=https://usuario.github.io/racks
 -include racks.env
 BASE ?= https://usuario.github.io/racks
 
-.PHONY: build serve qr allqr deploy-cf clean
+.PHONY: venv build serve qr allqr deploy-cf clean
+
+venv:             ## crea .venv con segno + markdown
+	python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 build:            ## genera _site/ (HTML estatico)
 	$(PY) tools/build_site.py
