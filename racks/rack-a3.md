@@ -22,7 +22,7 @@ actualizado: "2026-12-08"
 | 40 | Patch panel fibra | 12x LC duplex | - | Uplink a R0 |
 | 38 | Switch PoE | C1000-24P | 10.20.99.12 | camaras + AP |
 | 36 | Router/Firewall | Fortigate 60F | 10.20.99.1 | salida a internet |
-| 34 | Grabador NVR | Hikvision DS-7608 | 10.20.99.40 | 8 canales |
+| 34 | Servidor de ficheros | NAS 4 bahias | 10.20.99.40 | datos del despacho |
 | 20 | Panel de parcheo | 24p Cat6 | - | ver tabla de puertos |
 
 ## Puertos - switch acceso (U42)
@@ -31,7 +31,7 @@ actualizado: "2026-12-08"
 |---|---|---|---|
 | Gi1/0/1 | R0-UP | trunk | uplink al rack R0 |
 | Gi1/0/2 | FW-WAN | 99 | Fortigate WAN |
-| Gi1/0/3 | NVR-01 | 30 | grabador de video |
+| Gi1/0/3 | SRV-01 | 10 | servidor de ficheros |
 | Gi1/0/4 | AP-2F-A | 20 | access point zona A |
 | Gi1/0/5 | PC-ADM | 10 | puesto administracion |
 | Gi1/0/6 | IMP-01 | 40 | impresora planta 2 |

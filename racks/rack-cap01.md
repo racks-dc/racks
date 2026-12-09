@@ -55,7 +55,6 @@ del switch 24P (`Gi1/0/N`). La etiqueta del latiguillo lleva el mismo numero arr
 
 - Regla de numeracion: **patch panel N = switch N** (`Gi1/0/N`); si se reparcha un puerto,
   las dos puntas del latiguillo se etiquetan con el mismo numero.
-- **No hay grabador (NVR) en este rack.**
 - Ficha **incompleta**: falta el inventario de equipos hasta U24, la IP de gestion
   (switch/SAI), la VLAN de cada puerto y la numeracion U del patch panel.
 - Patch panel de 24 puertos: 1-6 datos oficinas · 7 sala P1 · 8-9 reservados a dos AP WiFi

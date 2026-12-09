@@ -14,14 +14,14 @@ RESUMEN
   Gestion (VLAN/IP):      VLAN 99 - 10.20.99.0/24
 
 EQUIPOS  (una linea por equipo: U | equipo | modelo | IP gestion | notas)
-  42 | switch acceso | Cisco C1000-24T | 10.20.99.11 | core del rack
-  38 | switch PoE    | C1000-24P      | 10.20.99.12 | camaras + AP
-  36 | firewall      | Fortigate 60F  | 10.20.99.1  | salida a internet
+  24 | switch        | 24 puertos     | 192.168.1.x | core del rack
+  22 | patch panel   | 24 puertos     | -           | ver tabla de puertos
+  20 | SAI           | modelo         | -           | alimenta la PDU
 
 PUERTOS  (una linea por puerto: puerto | etiqueta | vlan | uso)
-  Gi1/0/1  | R0-UP    | trunk | uplink al rack R0
-  Gi1/0/3  | NVR-01   | 30    | grabador de video
-  Gi1/0/4  | AP-2F-A  | 20    | access point zona A
+  24       | UPLINK   | trunk | uplink al router
+  1        | OFICINA-1 | 10   | datos oficina 1
+  8        | AP-1     | 20   | access point (si existe)
   P01      | DESP-01  | 10    | despacho direccion
   P02      | DESP-02  | 10    | despacho compras
 
