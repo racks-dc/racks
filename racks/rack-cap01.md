@@ -37,7 +37,7 @@ panel queda **libre y anulado** (no se parchea).
 | --------- | ----------------- | ------- | -------------------------------- |
 | 1         | SALA-COMITE       | parcheado | datos sala comite              |
 | 2         | OFICINA-1         | parcheado | datos oficina 1                |
-| 3         | OFICINA-2         | parcheado | datos oficina 2                |
+| 3         | OFICINA-1.2       | parcheado | datos oficina 1.2              |
 | 4         | DESPATX-2.1       | parcheado | datos despacho 2.1             |
 | 5         | DESPATX-2.2       | parcheado | datos despacho 2.2             |
 | 6         | DESPATX-1         | parcheado | datos despacho 1               |
@@ -49,7 +49,7 @@ panel queda **libre y anulado** (no se parchea).
 | 12        | LIBRE             | vacio   | reserva                          |
 | 13        | TEL-SALA-COMITE   | parcheado | telefono IP sala comite        |
 | 14        | TEL-OFICINA-1     | parcheado | telefono IP oficina 1          |
-| 15        | TEL-OFICINA-2     | parcheado | telefono IP oficina 2          |
+| 15        | TEL-OFICINA-1.2   | parcheado | telefono IP oficina 1.2        |
 | 16        | TEL-DESPATX-2.1   | parcheado | telefono IP despacho 2.1       |
 | 17        | TEL-DESPATX-2.2   | parcheado | telefono IP despacho 2.2       |
 | 18        | TEL-DESPATX-1     | parcheado | telefono IP despacho 1         |
