@@ -39,7 +39,7 @@ panel queda **libre y anulado** (no se parchea).
 | 4         | DESPATX-2.1      | -    | datos despacho 2.1               |
 | 5         | DESPATX-2.2      | -    | datos despacho 2.2               |
 | 6         | DESPATX-1        | -    | datos despacho 1                 |
-| 7         | LOCAL MULTIUS    | -    | datos local multiusos            |
+| 7         | LOCAL-MULTIUS    | -    | datos local multiusos            |
 | 8         | AP-WIFI-1        | -    | AP previsto, **no instalado**    |
 | 9         | AP-WIFI-2        | -    | AP previsto, **no instalado**    |
 | 10        | FICHAR           | -    | maquina de fichar                |
@@ -51,7 +51,7 @@ panel queda **libre y anulado** (no se parchea).
 | 16        | TEL-DESPATX-2.1  | -    | telefono IP despacho 2.1         |
 | 17        | TEL-DESPATX-2.2  | -    | telefono IP despacho 2.2         |
 | 18        | TEL-DESPATX-1    | -    | telefono IP despacho 1           |
-| 19        | TEL-SALA MULTIUS | -    | telefono IP sala multiusos       |
+| 19        | TEL-LOCAL-MULTIUS| -    | telefono IP local multiusos      |
 | 20-23     | LIBRE            | -    | reserva                          |
 | 24 switch | UPLINK-MOVISTAR  | -    | router Movistar (no va al patch) |
 | 24 patch  | ANULADO          | -    | libre, no se usa                 |
