@@ -83,7 +83,8 @@ actualizado: "2026-12-10"
 - **Videoporter** al port 8 del patch panel 2, al mateix panel que les cameres: tot el CCTV i el
   porter comparteixen tirada, no barrejar amb la xarxa general (panel 1).
 - Les **pantalles domotiques** van una per planta (PB, P1, P2) als ports 5-7 del panel 2.
-- El **punt de carrega** (port 13 del panel 1) no es un port d'usuari: no desendollar per alliberar boca.
+- **Port 13 «Carregador» pendent de confirmar**: si es un punt de carrega de vehicle, no s'ha de
+  desendollar per alliberar boca.
 - **3 AP WiFi** (ports 14-16 del panel 1), un per planta. Si el switch no te PoE, cada AP necessita
   injector.
 - **Ascensor** al port 18 del panel 1: la seva tirada no s'ha de tocar sense avisar el mantenidor.
