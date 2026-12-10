@@ -42,8 +42,8 @@ panel queda **libre y anulado** (no se parchea).
 | 5         | DESPATX-2.2       | parcheado | datos despacho 2.2             |
 | 6         | DESPATX-1         | parcheado | datos despacho 1               |
 | 7         | LOCAL-MULTIUS     | parcheado | datos local multiusos          |
-| 8         | AP-WIFI-1         | vacio   | AP previsto, **no instalado**    |
-| 9         | AP-WIFI-2         | vacio   | AP previsto, **no instalado**    |
+| 8         | AP-WIFI-1         | vacio   | AP previsto, **no instalado** · cable al **final de la nave** |
+| 9         | AP-WIFI-2         | vacio   | AP previsto, **no instalado** · cable a **mitad de la nave** |
 | 10        | FICHAR            | parcheado | maquina de fichar              |
 | 11        | 2N-ACCESO         | parcheado | control de accesos 2N          |
 | 12        | LIBRE             | vacio   | reserva                          |
@@ -68,6 +68,9 @@ panel queda **libre y anulado** (no se parchea).
   todos pueden hablar con 23 y 24). El uplink en 23/24 es obligatorio en modo aislamiento.
 - **Sin PoE**: los puertos 8-9 (AP) y los telefonos IP necesitan alimentacion propia
   (inyector PoE o fuente). Verificar si los telefonos llevan adaptador.
+- AP WiFi: los cables **ya estan tirados** pero los AP **no instalados**. Puerto 8 -> final de la
+  nave; puerto 9 -> mitad de la nave. Al montarlos: AP con inyector PoE o switch PoE, el
+  RG-ES124G-L no alimenta.
 - **Puerto 24**: el switch lleva el uplink al router Movistar; el 24 del patch panel queda
   libre y **anulado**. No parchear el 24 del panel contra el 24 del switch: se cuelga el uplink.
 - Fisicamente, de arriba abajo: SAI Phasak -> switch RG-ES124G-L -> patch panel de 24.
