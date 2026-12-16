@@ -42,7 +42,7 @@ panel queda **libre y anulado** (no se parchea).
 | 5         | DESPATX-2.2       | parcheado | datos despacho 2.2             |
 | 6         | DESPATX-1         | parcheado | datos despacho 1               |
 | 7         | LOCAL-MULTIUS     | parcheado | datos local multiusos          |
-| 8         | AP-WIFI-1         | previsto | AP Wi-Fi 7 **Reyee RG-RAP72** · cable al **final de la nave** · **PoE+ por inyector** (16-12-2026) |
+| 8         | AP-WIFI-1         | parcheado | AP Wi-Fi 7 **Reyee RG-RAP72** **instalado** · final de la nave · **inyector PoE+ 30 W intercalado** (15-12-2026) |
 | 9         | AP-WIFI-2         | vacio   | AP previsto, **no instalado** · cable a **mitad de la nave** |
 | 10        | FICHAR            | parcheado | maquina de fichar              |
 | 11        | 2N-ACCESO         | parcheado | control de accesos 2N          |
@@ -68,12 +68,12 @@ panel queda **libre y anulado** (no se parchea).
   todos pueden hablar con 23 y 24). El uplink en 23/24 es obligatorio en modo aislamiento.
 - **Sin PoE**: los puertos 8-9 (AP) y los telefonos IP necesitan alimentacion propia
   (inyector PoE o fuente). Verificar si los telefonos llevan adaptador.
-- AP WiFi: los cables **ya estan tirados** pero los AP **no instalados**. Puerto 8 -> final de la
-  nave; puerto 9 -> mitad de la nave. Al montarlos: AP con inyector PoE o switch PoE, el
-  RG-ES124G-L no alimenta.
-- **AP del final de la nave (previsto 16-12-2026)**: Reyee **RG-RAP72** (Wi-Fi 7 BE3600, techo,
-  puerto 2.5G, IP41). Consumo <=14 W -> **inyector 802.3at (PoE+)**, el 802.3af se queda corto
-  (12,95 W en el PD). Inyector entre el switch y el patch: switch 8 -> inyector -> patch 8.
+- AP WiFi: los cables **ya estan tirados**. Puerto 8 -> final de la nave, **AP instalado
+  15-12-2026** con inyector PoE+ 30 W. Puerto 9 -> mitad de la nave, **AP pendiente**. El
+  RG-ES124G-L no alimenta: hace falta inyector PoE tambien para el 9.
+- **AP del final de la nave (instalado 15-12-2026)**: Reyee **RG-RAP72** (Wi-Fi 7 BE3600, techo,
+  puerto 2.5G, IP41). Consumo <=14 W -> **inyector PoE+ 30 W (802.3at) intercalado** entre switch y patch:
+  switch 8 -> inyector -> patch 8 -> cable al final de la nave.
   El AP tiene puerto 2.5G pero el switch es 1G: el enlace negociara a 1G.
   SSID y clave **no se publican** en esta ficha (anotados en el indice interno).
 - **Puerto 24**: el switch lleva el uplink al router Movistar; el 24 del patch panel queda
