@@ -27,10 +27,23 @@ if [[ -n "$ORIGEN" ]]; then
   fi
 fi
 
+echo "== comprobando fugas de datos privados (bloqueante)"
+RACKS_CHECK_ESTRICTO=1 make check
+
 echo "== construyendo sitio"
 make build >/dev/null
 
-git add -A
+# Solo se versiona lo que es una ficha (nuevas o modificadas) y los cambios de
+# ficheros ya versionados. NO se usa `git add -A`: los QR sin versionar y
+# cualquier fichero suelto de la carpeta se quedan fuera del commit.
+git add -u
+git add -- 'racks/*.md'
+resto=$(git ls-files --others --exclude-standard)
+if [[ -n "$resto" ]]; then
+  echo "aviso: no versionados (no se publican):"
+  sed 's/^/  - /' <<< "$resto"
+fi
+
 if git diff --cached --quiet; then
   echo "sin cambios: nada que publicar"
   exit 0

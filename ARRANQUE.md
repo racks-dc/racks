@@ -104,8 +104,13 @@ cp racks/_template.md racks/rack-b1.md     # cambiar XX por el nombre real
 nano racks/rack-b1.md                      # equipos, U, puertos, VLAN
                                            # el indice se genera solo, no hay que tocarlo
 make build && make serve                   # comprobar en http://localhost:8000
-git add -A && git commit -m "rack B1" && git push
+make check                                 # bloqueante: sin fugas, no publica
+git add -u && git add racks/rack-b1.md     # NUNCA git add -A (colaria QR y sueltos)
+git commit -m "rack B1" && git push
 ```
+
+Mas corto: `tools/publicar.sh` hace check + build + commit (solo fichas) + push.
+No usar `git add -A`: hay QRs y capturas sin versionar que no deben publicarse.
 
 ---
 

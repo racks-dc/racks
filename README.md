@@ -32,6 +32,7 @@ El mismo Markdown sirve para las dos: se decide por rack o por cliente.
 
 ```
 make build      # genera _site/ (HTML estatico, sin Ruby)
+make check      # BLOQUEANTE: falla si una ficha lleva cliente, SSID o IP privada
 make serve      # vista previa en http://localhost:8000
 make qr URL=https://racks.midominio.es/a3 OUT=qr/a3
 make allqr      # QR de todos los racks/*.md con BASE=...
@@ -45,7 +46,7 @@ _config.yml            ajustes de Pages (kramdown + layout por defecto)
 _layouts/rack.html     plantilla oscura estilo terminal (JetBrains Mono, print en blanco)
                        (el indice / se genera solo desde los front matter)
 assets/fonts/          JetBrains Mono alojada en el repo (funciona sin CDN)
-racks/rack-a3.md       una ficha por rack
+racks/rack-<id>.md     una ficha por rack (el id es la URL)
 racks/_template.md     copiar para un rack nuevo
 tools/build_site.py    genera _site/ (HTML) sin Ruby
 plantilla-datos-rack.txt  formulario para recoger los datos en campo

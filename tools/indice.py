@@ -67,27 +67,67 @@ def buscar(texto):
             print(f"{'':<8} {r['notas']}")
 
 
+IP_PRIVADA = re.compile(
+    r"\b(?:10\.\d{1,3}\.\d{1,3}\.\d{1,3}"
+    r"|192\.168\.\d{1,3}\.\d{1,3}"
+    r"|172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3})\b"
+)
+
+
 def check():
-    """Falla si un nombre privado (cliente/alias) aparece en las fichas publicadas."""
-    datos = racks()
+    """Falla si una ficha publicada lleva datos que no deben ser publicos.
+
+    Revisa racks/rack-*.md buscando:
+      - nombres de cliente y alias privados del indice interno
+      - SSID de las redes WiFi del indice
+      - direcciones IP privadas (RFC 1918) en cualquier ficha
+
+    Sin indice interno (p. ej. en GitHub Actions, donde el indice no se publica)
+    solo hace las comprobaciones genericas (IPs) y lo avisa. Con
+    RACKS_CHECK_ESTRICTO=1 la ausencia del indice es un error.
+    """
+    datos = None
+    if INDICE.exists():
+        datos = cargar()["racks"]
+    elif os.environ.get("RACKS_CHECK_ESTRICTO") == "1":
+        sys.exit(f"No encuentro el indice interno: {INDICE} (RACKS_CHECK_ESTRICTO=1)")
+
     fichas = sorted((RAIZ / "racks").glob("rack-*.md"))
     problemas = []
-    for r in datos:
-        privados = [x for x in [r.get("cliente"), *(r.get("alias_privados") or [])] if x]
-        for nombre in privados:
-            patron = re.compile(re.escape(nombre), re.IGNORECASE)
-            propietarios = {r["id"], *[x.lower() for x in privados]}
-            for f in fichas:
-                # los nombres del propio rack tampoco deben publicarse: el id ya identifica
-                for linea_no, linea in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
-                    if patron.search(linea):
-                        problemas.append(f"{f.name}:{linea_no} contiene «{nombre}» (rack {r['id']})")
+
+    if datos is None:
+        print(f"AVISO: sin indice interno ({INDICE}); solo comprobaciones genericas", file=sys.stderr)
+    else:
+        ssids = sorted({w.get("ssid") for r in datos for w in (r.get("wifi") or []) if w.get("ssid")})
+        for r in datos:
+            privados = sorted({x for x in [r.get("cliente"), *(r.get("alias_privados") or [])] if x})
+            for nombre in privados:
+                patron = re.compile(re.escape(nombre), re.IGNORECASE)
+                for f in fichas:
+                    # los nombres del propio rack tampoco deben publicarse: el id ya identifica
+                    for linea_no, linea in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+                        if patron.search(linea):
+                            problemas.append(f"{f.name}:{linea_no} contiene «{nombre}» (rack {r['id']})")
+        for f in fichas:
+            for linea_no, linea in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+                for ssid in ssids:
+                    if ssid.lower() in linea.lower():
+                        problemas.append(f"{f.name}:{linea_no} contiene el SSID «{ssid}»")
+
+    for f in fichas:
+        for linea_no, linea in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+            for ip in sorted(set(IP_PRIVADA.findall(linea))):
+                problemas.append(f"{f.name}:{linea_no} contiene la IP privada «{ip}»")
+
     if problemas:
         print("FUGA DE DATOS PRIVADOS en fichas publicadas:", file=sys.stderr)
         for p in problemas:
             print("  -", p, file=sys.stderr)
         return 1
-    print(f"OK: ninguna ficha publicada contiene nombres de cliente ({len(fichas)} fichas revisadas)")
+    print(
+        f"OK: {len(fichas)} fichas sin nombres de cliente, SSIDs ni IPs privadas"
+        + (" (sin indice: solo IPs)" if datos is None else "")
+    )
     return 0
 
 

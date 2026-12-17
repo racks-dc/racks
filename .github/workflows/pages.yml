@@ -24,6 +24,11 @@ jobs:
         with:
           python-version: "3.12"
       - run: python3 -m pip install --quiet markdown
+      # Bloqueante: si alguna ficha lleva nombre de cliente, SSID o IP privada,
+      # el build falla y no se despliega nada. En CI no hay indice interno, asi
+      # que aqui solo saltan las comprobaciones genericas (IPs privadas); el
+      # chequeo completo de nombres/SSIDs lo hace `publicar.sh` en local.
+      - run: make check
       - run: python3 tools/build_site.py
       - uses: actions/upload-pages-artifact@v3
         with:
